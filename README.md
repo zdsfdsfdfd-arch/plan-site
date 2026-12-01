@@ -38,7 +38,7 @@ npm run dev
 ```
 src/
 ├── components/
-│   ├── layout/   Navbar, MobileMenu, Footer, Cursor, LoadingScreen, ScrollProgress, Page
+│   ├── layout/   Navbar, MobileMenu, Footer, LoadingScreen, ScrollProgress, Page
 │   ├── ui/       Button, SmartImage, Reveal, SectionHeading, Field, Rating, Chip …
 │   ├── home/     Hero, SearchBar, Destinations, About, Benefits, Stats, TravelStories,
 │   │             Reviews, Gallery, FAQ, Contacts, CTA
