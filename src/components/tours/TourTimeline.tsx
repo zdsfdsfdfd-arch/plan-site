@@ -16,7 +16,7 @@ export function TourTimeline({ items }: TourTimelineProps) {
           >
             <span className="h-2.5 w-2.5 rounded-full bg-ocean ring-4 ring-paper" />
           </span>
-          <p className="eyebrow text-ocean">Day {String(item.day).padStart(2, '0')}</p>
+          <p className="eyebrow text-ocean">День {item.day}</p>
           <h3 className="text-display-sm mt-2">{item.title}</h3>
           <p className="mt-2 max-w-xl text-ink-2">{item.description}</p>
         </Reveal>

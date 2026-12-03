@@ -97,7 +97,7 @@ export function Hero() {
             transition={{ duration: 1, delay: 1.1 }}
           >
             <div className="flex items-center gap-4">
-              <span className="eyebrow text-paper/60">Scroll</span>
+              <span className="eyebrow text-paper/60">Листайте</span>
               <span className="relative h-16 w-px overflow-hidden bg-paper/25" aria-hidden="true">
                 <motion.span
                   className="absolute inset-x-0 top-0 h-6 bg-sand"

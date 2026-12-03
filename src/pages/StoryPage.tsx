@@ -36,7 +36,7 @@ export function StoryPage() {
               <ol className="flex flex-wrap items-center gap-2 text-xs text-paper/70">
                 <li><Link to="/" className="link-underline">Главная</Link></li>
                 <li aria-hidden="true"><ChevronRight className="h-3 w-3" /></li>
-                <li><Link to="/stories" className="link-underline">Travel stories</Link></li>
+                <li><Link to="/stories" className="link-underline">Истории</Link></li>
               </ol>
             </nav>
             <Reveal>

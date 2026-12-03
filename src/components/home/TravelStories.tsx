@@ -12,7 +12,7 @@ export function TravelStories() {
       <div className="container-x">
         <SectionHeading
           index="05"
-          eyebrow="Travel stories"
+          eyebrow="Истории"
           title={
             <>
               Истории <span className="serif-accent text-ocean">из путешествий</span>

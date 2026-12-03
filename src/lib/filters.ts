@@ -6,9 +6,7 @@ export type BudgetId = 'any' | '1000' | '1500' | '2000' | '2000+'
 export type SortId = 'popular' | 'price-asc' | 'price-desc' | 'duration' | 'rating'
 
 export interface TourFilters {
-  /** Empty string, region id or country name. */
   destination: string
-  /** YYYY-MM-DD or empty. */
   date: string
   duration: DurationId
   people: number

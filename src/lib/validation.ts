@@ -1,3 +1,5 @@
+import { todayISO } from './format'
+
 export interface BookingValues {
   name: string
   phone: string
@@ -33,11 +35,9 @@ export function validateBooking(values: BookingValues): BookingErrors {
 
   if (!values.date) errors.date = 'Выберите дату поездки.'
   else {
-    const chosen = new Date(values.date)
-    const today = new Date()
-    today.setHours(0, 0, 0, 0)
-    if (Number.isNaN(chosen.getTime())) errors.date = 'Некорректная дата.'
-    else if (chosen < today) errors.date = 'Дата не может быть в прошлом.'
+    // даты в формате YYYY-MM-DD можно сравнивать как строки
+    if (Number.isNaN(new Date(values.date).getTime())) errors.date = 'Некорректная дата.'
+    else if (values.date < todayISO()) errors.date = 'Дата не может быть в прошлом.'
   }
 
   const travellers = Number(values.travellers)

@@ -47,7 +47,7 @@ export const gallery: GalleryItem[] = [
     alt: 'Тропинка в зелёном лесу',
     place: 'Чёрный лес',
     country: 'Германия',
-    span: 'square',
+    span: 'tall',
   },
   {
     id: 'g-7',

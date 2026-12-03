@@ -70,12 +70,11 @@ export function Footer() {
         </div>
 
         <div className="mt-16 flex flex-col gap-4 border-t border-paper/10 py-6 text-xs text-paper/50 sm:flex-row sm:items-center sm:justify-between md:mt-24">
-          <p>© 2026 PLAN. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} PLAN. Все права защищены.</p>
           <p className="font-display tracking-[0.12em] uppercase">Путешествие начинается с PLAN</p>
         </div>
       </div>
 
-      {/* Oversized wordmark — the editorial signature that closes every page. */}
       <div aria-hidden="true" className="container-x select-none">
         <p className="-mb-[0.22em] font-display text-[26vw] font-extrabold leading-none tracking-[-0.07em] text-paper/[0.06] md:text-[22vw]">
           PLAN

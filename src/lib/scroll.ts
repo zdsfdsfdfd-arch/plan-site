@@ -11,7 +11,7 @@ interface ScrollOptions {
   immediate?: boolean
 }
 
-/** Scrolls to an element or position, using Lenis when it is active. */
+// скролл к элементу или позиции, через Lenis если он включён
 export function scrollTo(target: string | number | HTMLElement, options: ScrollOptions = {}): void {
   const { offset = 0, immediate = false } = options
 

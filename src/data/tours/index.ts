@@ -15,7 +15,7 @@ export const tours: Tour[] = [
   ...oceaniaTours,
 ]
 
-/** Slugs of the tours shown on the home page, in display order. */
+// туры для главной, в порядке показа
 export const featuredTourSlugs = [
   'santorini-escape',
   'bali-experience',
@@ -54,7 +54,7 @@ export function countToursByRegion(): Record<string, number> {
   }, {})
 }
 
-/** Unique countries, sorted for select inputs. */
+// список стран для селектов
 export function getCountries(): string[] {
   return [...new Set(tours.map((tour) => tour.country))].sort((a, b) => a.localeCompare(b, 'ru'))
 }

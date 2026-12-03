@@ -7,7 +7,7 @@ import { CTA } from '../components/home/CTA'
 export function StoriesPage() {
   return (
     <Page
-      title="Travel stories"
+      title="Истории"
       description="Истории из путешествий от команды PLAN: гиды по городам, направления и вдохновение."
       className="pt-28 md:pt-40"
     >
@@ -16,7 +16,7 @@ export function StoriesPage() {
           <p className="eyebrow flex items-center gap-3 text-muted">
             <span className="font-display text-ocean">{String(stories.length).padStart(2, '0')}</span>
             <span className="h-px w-8 bg-line" aria-hidden="true" />
-            Travel stories
+            Истории
           </p>
         </Reveal>
         <Reveal delay={0.08}>

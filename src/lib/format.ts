@@ -1,4 +1,4 @@
-/** Russian plural forms: [1 день, 2 дня, 5 дней]. */
+// склонение: [1 день, 2 дня, 5 дней]
 export function plural(n: number, forms: [string, string, string]): string {
   const abs = Math.abs(n) % 100
   const last = abs % 10
@@ -9,7 +9,7 @@ export function plural(n: number, forms: [string, string, string]): string {
 }
 
 export function formatPrice(value: number): string {
-  return `$${value.toLocaleString('en-US')}`
+  return `$${formatNumber(value)}`
 }
 
 export function formatDays(days: number): string {
@@ -24,7 +24,7 @@ export function formatTravellers(count: number): string {
   return `${count} ${plural(count, ['путешественник', 'путешественника', 'путешественников'])}`
 }
 
-/** 8500 → "8 500" (regular space so it renders identically in every font). */
+// 8500 → "8 500", обычный пробел вместо неразрывного
 export function formatNumber(value: number, decimals = 0): string {
   return value
     .toLocaleString('ru-RU', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
@@ -32,14 +32,14 @@ export function formatNumber(value: number, decimals = 0): string {
 }
 
 export function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })
+  return new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 }
 
 export function formatMonthYear(iso: string): string {
-  return new Date(iso).toLocaleDateString('ru-RU', { month: 'long', year: 'numeric' })
+  return new Date(iso).toLocaleDateString('ru-RU', { month: 'long', year: 'numeric', timeZone: 'UTC' })
 }
 
-/** Today as YYYY-MM-DD in local time — used for date input minimums. */
+// сегодняшняя дата в формате YYYY-MM-DD по местному времени
 export function todayISO(): string {
   const d = new Date()
   const month = String(d.getMonth() + 1).padStart(2, '0')

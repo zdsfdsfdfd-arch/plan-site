@@ -91,11 +91,11 @@ export function TourDetails({ tour }: TourDetailsProps) {
                 <h1 className="text-display-xl mt-6">{tour.title}</h1>
               </Reveal>
               <Reveal delay={0.16}>
-                <p className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-paper/85">
+                <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-paper/85">
                   <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />{tour.country}, {tour.city}</span>
                   <span className="inline-flex items-center gap-2"><Clock className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />{formatDays(tour.days)}</span>
                   <Rating value={tour.rating} count={tour.reviewsCount} tone="paper" />
-                </p>
+                </div>
               </Reveal>
             </div>
             <Reveal delay={0.2} className="lg:col-span-4 lg:text-right">

@@ -43,7 +43,7 @@ export const stories: Story[] = [
   {
     id: 's-weekend',
     slug: 'european-weekend-guide',
-    title: 'Гид по европейскому weekend',
+    title: 'Европа на выходные: как успеть главное',
     category: 'City break',
     date: '2026-05-21',
     readingTime: 6,

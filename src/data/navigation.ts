@@ -25,7 +25,7 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
     links: [
       { label: 'Направления', to: '/#destinations' },
       { label: 'Туры', to: '/tours' },
-      { label: 'Travel stories', to: '/stories' },
+      { label: 'Истории', to: '/stories' },
     ],
   },
   {
@@ -38,5 +38,5 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
   },
 ]
 
-/** Routes that open with a full-bleed dark hero — the navbar starts transparent there. */
+// страницы с тёмной шапкой: навбар там сначала прозрачный
 export const darkHeroRoutes = [/^\/$/, /^\/tours\/[^/]+$/, /^\/stories\/[^/]+$/]
