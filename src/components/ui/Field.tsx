@@ -18,7 +18,7 @@ function FieldShell({ id, label, error, hint, children, className = '' }: FieldS
       </label>
       <div className="relative mt-1">{children}</div>
       {error ? (
-        <p id={`${id}-error`} role="alert" className="mt-2 text-sm text-[#c0392b]">
+        <p id={`${id}-error`} role="alert" className="mt-2 text-sm text-[#b03325]">
           {error}
         </p>
       ) : hint ? (

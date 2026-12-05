@@ -28,8 +28,7 @@ export function validateBooking(values: BookingValues): BookingErrors {
   else if (!PHONE_RE.test(phone) || phone.replace(/\D/g, '').length < 10)
     errors.phone = 'Введите корректный номер, например +7 900 000-00-00.'
 
-  if (!email) errors.email = 'Укажите email.'
-  else if (!EMAIL_RE.test(email)) errors.email = 'Введите корректный email.'
+  if (email && !EMAIL_RE.test(email)) errors.email = 'Введите корректный email.'
 
   if (!values.destination) errors.destination = 'Выберите направление.'
 
