@@ -4,7 +4,6 @@ interface ChipProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   active?: boolean
 }
 
-/** Toggle pill used for travel-type filters. */
 export function Chip({ active = false, className = '', children, ...rest }: ChipProps) {
   return (
     <button

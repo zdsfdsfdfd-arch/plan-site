@@ -6,7 +6,7 @@ const MIN_DURATION = 1100
 const MAX_DURATION = 3500
 const LETTERS = ['P', 'L', 'A', 'N']
 
-/** Intro overlay shown once per full page load while fonts and the hero settle. */
+// заставка при первой загрузке
 export function LoadingScreen() {
   const reduceMotion = useReducedMotion()
   const [done, setDone] = useState(() => Boolean(reduceMotion))
@@ -21,7 +21,7 @@ export function LoadingScreen() {
       timer = window.setTimeout(() => setDone(true), Math.max(0, MIN_DURATION - elapsed))
     }
 
-    // Never hold the page hostage to a slow hero image: leave after MAX_DURATION regardless.
+    // не ждём медленную картинку дольше MAX_DURATION
     const cap = window.setTimeout(() => setDone(true), MAX_DURATION)
     if (document.readyState === 'complete') finish()
     else window.addEventListener('load', finish, { once: true })

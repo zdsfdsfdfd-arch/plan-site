@@ -11,7 +11,7 @@ import { StoryPage } from './pages/StoryPage'
 import { TourPage } from './pages/TourPage'
 import { ToursPage } from './pages/ToursPage'
 
-/** Routes keyed by pathname so AnimatePresence can play exit/enter transitions between pages. */
+// key по pathname нужен, чтобы AnimatePresence отыграл уход старой страницы
 function AnimatedRoutes() {
   const location = useLocation()
   return (

@@ -10,7 +10,7 @@ function setMeta(selector: string, content: string) {
   if (element) element.content = content
 }
 
-/** Keeps document title, description and Open Graph tags in sync with the current page. */
+// обновляет title, description и og-теги под текущую страницу
 export function useSeo(title?: string, description?: string): void {
   useEffect(() => {
     const fullTitle = title ? `${title} — ${SITE_NAME}` : DEFAULT_TITLE

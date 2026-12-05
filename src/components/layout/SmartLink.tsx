@@ -7,10 +7,7 @@ interface SmartLinkProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, '
   children: ReactNode
 }
 
-/**
- * Link that understands `/#section` targets: when the section lives on the
- * current page it scrolls smoothly instead of triggering a route change.
- */
+// Ссылки вида /#section: если секция на текущей странице, просто скроллим к ней
 export function SmartLink({ to, children, onClick, ...rest }: SmartLinkProps) {
   const { pathname } = useLocation()
   const [targetPath, hash] = to.split('#')

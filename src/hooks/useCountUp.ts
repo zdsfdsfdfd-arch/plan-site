@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { animate, useReducedMotion } from 'motion/react'
 
-/** Animates a number from 0 to `target` once `active` becomes true. */
+// счётчик от 0 до target, стартует когда active = true
 export function useCountUp(target: number, active: boolean, duration = 1.8): number {
   const reduceMotion = useReducedMotion()
   const [value, setValue] = useState(0)

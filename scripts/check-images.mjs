@@ -1,7 +1,5 @@
-/**
- * Verifies that every Unsplash photo referenced in src/data resolves (HTTP 200)
- * and that no photo id is reused. Run with `npm run check:images`.
- */
+// Проверяет, что все фото Unsplash из src/data открываются и не повторяются.
+// Запуск: npm run check:images
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 

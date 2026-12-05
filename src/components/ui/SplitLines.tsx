@@ -9,7 +9,7 @@ interface SplitLinesProps {
   as?: 'h1' | 'h2' | 'p'
 }
 
-/** Reveals text line by line with a masked slide-up — the editorial hero treatment. */
+// заголовок выезжает построчно
 export function SplitLines({
   lines,
   delay = 0,

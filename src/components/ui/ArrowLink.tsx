@@ -15,7 +15,6 @@ const tones = {
   paper: 'text-paper hover:text-sand',
 }
 
-/** Text link with an underline sweep and an arrow that slides on hover. */
 export function ArrowLink({ to, children, className = '', tone = 'ink' }: ArrowLinkProps) {
   return (
     <Link

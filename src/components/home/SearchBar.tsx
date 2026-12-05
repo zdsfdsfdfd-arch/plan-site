@@ -41,7 +41,7 @@ function Chevron() {
   )
 }
 
-/** Compact hero search: hands its values to the tours catalogue via the query string. */
+// поиск в шапке, параметры уходят в каталог через query-строку
 export function SearchBar() {
   const navigate = useNavigate()
   const reduceMotion = useReducedMotion()

@@ -2,10 +2,7 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { scrollTo, scrollToId } from '../lib/scroll'
 
-/**
- * Called once per page mount: jumps to the top of a new page, or to the
- * `#section` named in the URL hash after the enter transition has started.
- */
+// При открытии страницы скроллим наверх или к секции из хэша
 export function useScrollToHash(): void {
   const { hash } = useLocation()
 

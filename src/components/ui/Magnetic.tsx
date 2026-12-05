@@ -4,12 +4,11 @@ import { useFinePointer } from '../../hooks/useMediaQuery'
 
 interface MagneticProps {
   children: ReactNode
-  /** How far the element follows the cursor, in fractions of the offset. */
   strength?: number
   className?: string
 }
 
-/** Makes its child gently follow the cursor while hovered — desktop only. */
+// кнопка слегка тянется за курсором, только на десктопе
 export function Magnetic({ children, strength = 0.35, className = '' }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null)
   const finePointer = useFinePointer()

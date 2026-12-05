@@ -6,13 +6,11 @@ interface SectionHeadingProps {
   eyebrow: string
   title: ReactNode
   subtitle?: string
-  /** Optional element rendered on the right on wide screens (e.g. a link). */
   aside?: ReactNode
   tone?: 'light' | 'dark'
   className?: string
 }
 
-/** Editorial section header: numbered eyebrow, large display title, optional subtitle and aside. */
 export function SectionHeading({
   index,
   eyebrow,

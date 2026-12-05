@@ -2,7 +2,6 @@ import { regions } from '../../data/destinations'
 
 const cities = regions.flatMap((region) => region.cities)
 
-/** Slow ticker of destinations that separates the hero from the first section. */
 export function Marquee() {
   const items = [...cities, ...cities]
   return (

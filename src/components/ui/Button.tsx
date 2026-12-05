@@ -10,9 +10,7 @@ interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'chi
   children: ReactNode
   variant?: Variant
   size?: Size
-  /** Internal route — renders a <Link>. */
   to?: string
-  /** External URL — renders an <a>. */
   href?: string
   arrow?: 'right' | 'up-right' | 'none'
   magnetic?: boolean

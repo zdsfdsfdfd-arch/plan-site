@@ -15,7 +15,6 @@ import {
 
 interface Options {
   tours: Tour[]
-  /** Mirror filter state into the URL query string. */
   syncUrl?: boolean
 }
 

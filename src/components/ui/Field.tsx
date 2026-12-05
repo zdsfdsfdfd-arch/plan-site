@@ -10,7 +10,6 @@ interface FieldShellProps {
   className?: string
 }
 
-/** Label + control + error message with the PLAN underline style. */
 function FieldShell({ id, label, error, hint, children, className = '' }: FieldShellProps) {
   return (
     <div className={`flex flex-col ${className}`}>

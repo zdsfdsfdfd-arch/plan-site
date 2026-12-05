@@ -3,24 +3,16 @@ import { ImageOff } from 'lucide-react'
 import { unsplashSrcSet, unsplashUrl } from '../../lib/images'
 
 interface SmartImageProps {
-  /** Unsplash photo id in the form "photo-<timestamp>-<hash>". */
   photo: string
   alt: string
-  /** Classes for the wrapper — must define the box (aspect ratio or explicit height). */
   className?: string
-  /** Extra classes for the <img> element (e.g. hover transforms). */
   imgClassName?: string
   sizes?: string
-  /** Eager-load and prioritise: use for above-the-fold imagery only. */
   priority?: boolean
-  /** Label rendered inside the fallback box when the image cannot be loaded. */
   fallbackLabel?: string
 }
 
-/**
- * Responsive image with a shimmer skeleton while loading and a styled
- * fallback if the network request fails, so the layout never shifts or breaks.
- */
+// Картинка со скелетоном на время загрузки и заглушкой, если фото не загрузилось
 export function SmartImage({
   photo,
   alt,
@@ -33,7 +25,7 @@ export function SmartImage({
   const ref = useRef<HTMLImageElement>(null)
   const [status, setStatus] = useState<'loading' | 'loaded' | 'error'>('loading')
 
-  // Cached images may finish before React attaches the onLoad handler.
+  // картинка из кэша может загрузиться раньше, чем React повесит onLoad
   useEffect(() => {
     const img = ref.current
     if (img && img.complete && img.naturalWidth > 0) setStatus('loaded')

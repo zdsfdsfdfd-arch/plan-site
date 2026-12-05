@@ -50,10 +50,8 @@ export interface Tour {
   price: number
   rating: number
   reviewsCount: number
-  /** Editorial ranking used by the default sort: 1 = most popular. */
   popularity: number
   types: TravelType[]
-  /** Months (1–12) when the tour operates. */
   season: number[]
   groupSize: string
   summary: string

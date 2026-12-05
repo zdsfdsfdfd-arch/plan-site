@@ -1,6 +1,5 @@
 import { motion, useScroll, useSpring } from 'motion/react'
 
-/** Thin ocean-blue progress bar pinned to the top edge. */
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 })

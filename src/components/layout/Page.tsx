@@ -11,7 +11,7 @@ interface PageProps {
   className?: string
 }
 
-/** Route wrapper: sets SEO tags, handles scroll restoration and plays the page transition. */
+// обёртка страницы: мета-теги, скролл наверх и анимация перехода
 export function Page({ title, description, children, className = '' }: PageProps) {
   useSeo(title, description)
   useScrollToHash()

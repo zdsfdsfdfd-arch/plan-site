@@ -2,7 +2,6 @@ import { Star } from 'lucide-react'
 
 interface RatingProps {
   value: number
-  /** Show the numeric value next to the stars. */
   showValue?: boolean
   count?: number
   size?: 'sm' | 'md'

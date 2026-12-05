@@ -2,10 +2,7 @@ import { useEffect } from 'react'
 import Lenis from 'lenis'
 import { registerLenis } from '../lib/scroll'
 
-/**
- * Enables Lenis smooth scrolling on desktop pointers.
- * Touch devices keep native scrolling; reduced-motion users are respected by Lenis itself.
- */
+// Плавный скролл Lenis, только для мыши. На тач-устройствах остаётся нативный
 export function useSmoothScroll(enabled: boolean): void {
   useEffect(() => {
     if (!enabled) return

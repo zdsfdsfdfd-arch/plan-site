@@ -11,7 +11,6 @@ import { Button } from '../ui/Button'
 import { InputField, SelectField, TextareaField } from '../ui/Field'
 
 interface BookingFormProps {
-  /** Pre-select a tour by its title (used on tour pages). */
   defaultDestination?: string
   id?: string
 }
@@ -58,7 +57,7 @@ export function BookingForm({ defaultDestination = '', id = 'booking-form' }: Bo
     }
 
     setStatus('submitting')
-    // Demo mode: emulate a request round-trip before showing the confirmation.
+    // бэкенда пока нет, поэтому просто имитируем отправку
     window.setTimeout(() => setStatus('success'), 900)
   }
 

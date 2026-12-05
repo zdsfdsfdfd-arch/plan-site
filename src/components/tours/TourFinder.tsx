@@ -23,7 +23,7 @@ interface TourFinderProps {
   onSubmit: () => void
 }
 
-/** Full tour filter panel — every change is applied immediately; the button scrolls to results. */
+// фильтры применяются сразу, кнопка просто скроллит к результатам
 export function TourFinder({ filters, activeCount, onChange, onReset, onSubmit }: TourFinderProps) {
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault()

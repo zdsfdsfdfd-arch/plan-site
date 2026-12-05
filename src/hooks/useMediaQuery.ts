@@ -16,7 +16,7 @@ export function useMediaQuery(query: string): boolean {
   return matches
 }
 
-/** True on devices with a precise pointer (mouse / trackpad). */
+// true, если есть мышь или тачпад
 export function useFinePointer(): boolean {
   return useMediaQuery('(hover: hover) and (pointer: fine)')
 }

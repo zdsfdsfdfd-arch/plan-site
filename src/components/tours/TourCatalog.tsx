@@ -19,14 +19,12 @@ interface TourCatalogProps {
     title: ReactNode
     subtitle?: string
   }
-  /** Keep the URL query string in sync with the filters (used on the catalogue page). */
   syncUrl?: boolean
-  /** Show at most this many results and a link to the full catalogue. */
   limit?: number
   id?: string
 }
 
-/** Filter panel + results header + grid — shared by the home page and the catalogue page. */
+// фильтры + список туров, используется на главной и в каталоге
 export function TourCatalog({ tours, heading, syncUrl = false, limit, id = 'tours' }: TourCatalogProps) {
   const resultsRef = useRef<HTMLDivElement>(null)
   const { filters, sort, results, activeCount, updateFilter, setSort, reset } = useTourFilters({
