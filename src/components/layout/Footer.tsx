@@ -69,8 +69,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-paper/10 py-6 text-xs text-paper/50 sm:flex-row sm:items-center sm:justify-between md:mt-24">
-          <p>© {new Date().getFullYear()} PLAN. Все права защищены.</p>
+        <div className="mt-16 flex flex-col gap-4 border-t border-paper/10 py-6 text-xs text-paper/60 sm:flex-row sm:items-end sm:justify-between md:mt-24">
+          <div className="space-y-1.5">
+            <p>© {new Date().getFullYear()} PLAN. Все права защищены.</p>
+            <p>
+              {company.legal.name} · ИНН {company.legal.inn} · ОГРН {company.legal.ogrn}
+            </p>
+            <p>Учебный проект: компания, туры, цены и отзывы вымышлены. Фото: Unsplash.</p>
+          </div>
           <p className="font-display tracking-[0.12em] uppercase">Путешествие начинается с PLAN</p>
         </div>
       </div>

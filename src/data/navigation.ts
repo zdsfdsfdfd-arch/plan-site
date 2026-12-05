@@ -32,8 +32,10 @@ export const footerColumns: { title: string; links: NavItem[] }[] = [
     title: 'Помощь',
     links: [
       { label: 'FAQ', to: '/#faq' },
-      { label: 'Условия', to: '/terms' },
-      { label: 'Политика конфиденциальности', to: '/privacy' },
+      { label: 'Оферта', to: '/offer' },
+      { label: 'Условия возврата', to: '/refund' },
+      { label: 'Персональные данные', to: '/privacy' },
+      { label: 'Cookie', to: '/cookies' },
     ],
   },
 ]

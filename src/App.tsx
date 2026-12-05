@@ -24,8 +24,11 @@ function AnimatedRoutes() {
         <Route path="/stories/:slug" element={<StoryPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/booking" element={<BookingPage />} />
-        <Route path="/terms" element={<LegalPage slug="terms" />} />
+        <Route path="/offer" element={<LegalPage slug="offer" />} />
+        <Route path="/terms" element={<LegalPage slug="offer" />} />
+        <Route path="/refund" element={<LegalPage slug="refund" />} />
         <Route path="/privacy" element={<LegalPage slug="privacy" />} />
+        <Route path="/cookies" element={<LegalPage slug="cookies" />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </AnimatePresence>
