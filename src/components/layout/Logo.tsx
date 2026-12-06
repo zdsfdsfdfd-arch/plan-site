@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import { scrollTo } from '../../lib/scroll'
 
 interface LogoProps {
   tone?: 'ink' | 'paper'
@@ -7,10 +8,18 @@ interface LogoProps {
 }
 
 export function Logo({ tone = 'ink', className = '', onClick }: LogoProps) {
+  const { pathname } = useLocation()
+
+  // на главной ссылка никуда не ведёт, поэтому просто скроллим наверх
+  const handleClick = () => {
+    onClick?.()
+    if (pathname === '/') scrollTo(0)
+  }
+
   return (
     <Link
       to="/"
-      onClick={onClick}
+      onClick={handleClick}
       aria-label="PLAN — на главную"
       className={`group/logo inline-flex items-baseline gap-1 font-display text-2xl font-extrabold tracking-[-0.06em] transition-colors duration-300 ${
         tone === 'paper' ? 'text-paper' : 'text-ink'

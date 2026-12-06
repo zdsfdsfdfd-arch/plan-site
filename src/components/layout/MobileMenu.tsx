@@ -78,7 +78,7 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.55 }}
         >
-          <Button to="/tours" variant="inverted" size="lg" arrow="right" className="w-full sm:w-auto">
+          <Button to="/tours" variant="inverted" size="lg" arrow="right" className="w-full sm:w-auto" onClick={onClose}>
             Найти тур
           </Button>
         </motion.div>

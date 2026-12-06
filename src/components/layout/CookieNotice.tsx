@@ -29,7 +29,7 @@ export function CookieNotice() {
   return (
     <section
       aria-label="Сообщение о cookie"
-      className="fixed inset-x-3 bottom-3 z-[80] border border-line bg-paper p-5 shadow-soft sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-w-md"
+      className="fixed inset-x-3 bottom-3 z-[55] border border-line bg-paper p-5 shadow-soft sm:inset-x-auto sm:right-6 sm:bottom-6 sm:max-w-md"
     >
       <p className="text-sm text-ink-2">
         Мы не используем рекламные и аналитические cookie. В браузере сохраняется только отметка о том, что вы

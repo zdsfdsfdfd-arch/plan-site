@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import type { ButtonHTMLAttributes, MouseEventHandler, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { Magnetic } from './Magnetic'
@@ -6,7 +6,8 @@ import { Magnetic } from './Magnetic'
 type Variant = 'primary' | 'ocean' | 'outline' | 'inverted' | 'ghost'
 type Size = 'sm' | 'md' | 'lg'
 
-interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
+interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children' | 'onClick'> {
+  onClick?: MouseEventHandler<HTMLElement>
   children: ReactNode
   variant?: Variant
   size?: Size
@@ -59,6 +60,7 @@ export function Button({
   magnetic = false,
   className = '',
   type = 'button',
+  onClick,
   ...rest
 }: ButtonProps) {
   const classes = `${base} ${variants[variant]} ${sizes[size]} ${className}`
@@ -72,19 +74,19 @@ export function Button({
   let element: ReactNode
   if (to) {
     element = (
-      <Link to={to} className={classes}>
+      <Link to={to} className={classes} onClick={onClick}>
         {content}
       </Link>
     )
   } else if (href) {
     element = (
-      <a href={href} className={classes} target="_blank" rel="noreferrer">
+      <a href={href} className={classes} target="_blank" rel="noreferrer" onClick={onClick}>
         {content}
       </a>
     )
   } else {
     element = (
-      <button type={type} className={classes} {...rest}>
+      <button type={type} className={classes} onClick={onClick} {...rest}>
         {content}
       </button>
     )
