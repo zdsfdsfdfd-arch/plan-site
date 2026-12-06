@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { motion } from 'motion/react'
 import { ArrowUpRight, X } from 'lucide-react'
-import { company, socials } from '../../data/company'
+import { company } from '../../data/company'
 import { mainNav } from '../../data/navigation'
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll'
 import { EASE_OUT_EXPO } from '../../lib/motion'
@@ -85,7 +85,7 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
       </nav>
 
       <motion.div
-        className="container-x flex flex-col gap-4 border-t border-paper/10 py-6 text-sm text-paper/70 sm:flex-row sm:items-center sm:justify-between"
+        className="container-x border-t border-paper/10 py-6 text-sm text-paper/70"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.6, delay: 0.6 }}
@@ -96,15 +96,6 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
           </a>
           <a href={`mailto:${company.email}`}>{company.email}</a>
         </div>
-        <ul className="flex gap-5">
-          {socials.map((social) => (
-            <li key={social.label}>
-              <a href={social.href} target="_blank" rel="noreferrer" className="link-underline text-paper">
-                {social.label}
-              </a>
-            </li>
-          ))}
-        </ul>
       </motion.div>
     </motion.div>
   )

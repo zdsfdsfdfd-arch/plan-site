@@ -24,23 +24,13 @@ export function Gallery() {
       <div className="container-x">
         <SectionHeading
           index="07"
-          eyebrow="Instagram · @plan.travel"
+          eyebrow="Галерея"
           title={
             <>
               Моменты, <span className="serif-accent text-ocean">которые остаются</span>
             </>
           }
           subtitle="Фотографии из поездок нашей команды и путешественников PLAN."
-          aside={
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noreferrer"
-              className="link-underline font-display text-sm font-semibold"
-            >
-              Подписаться
-            </a>
-          }
         />
 
         <ul className="mt-12 grid auto-rows-[9.5rem] grid-cols-2 gap-3 sm:auto-rows-[12rem] md:grid-cols-4 md:auto-rows-[13rem] lg:auto-rows-[15.5rem] xl:auto-rows-[17rem]">

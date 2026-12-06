@@ -18,12 +18,6 @@ export const company = {
   },
 }
 
-export const socials = [
-  { label: 'Instagram', href: 'https://instagram.com', handle: '@plan.travel' },
-  { label: 'Telegram', href: 'https://t.me', handle: '@plantravel' },
-  { label: 'YouTube', href: 'https://youtube.com', handle: 'PLAN Travel' },
-]
-
 export const team: TeamMember[] = [
   {
     id: 'tm-1',

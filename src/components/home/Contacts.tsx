@@ -1,5 +1,5 @@
 import { Clock, Mail, MapPin, Phone } from 'lucide-react'
-import { company, socials } from '../../data/company'
+import { company } from '../../data/company'
 import { Button } from '../ui/Button'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
@@ -31,9 +31,6 @@ export function Contacts() {
               <Button to="/booking" variant="ocean" size="lg" arrow="right" magnetic>
                 Оставить заявку
               </Button>
-              <Button href="https://t.me" variant="outline" size="lg" arrow="up-right">
-                Написать в Telegram
-              </Button>
             </div>
           </Reveal>
         </div>
@@ -59,22 +56,8 @@ export function Contacts() {
                   </div>
                 )
               })}
-              <div className="flex flex-wrap items-center justify-between gap-4 bg-ink p-5 text-paper sm:p-6">
+              <div className="bg-ink p-5 text-paper sm:p-6">
                 <p className="font-mono text-xs tracking-wide text-paper/60">{company.coordinates}</p>
-                <ul className="flex gap-5">
-                  {socials.map((social) => (
-                    <li key={social.label}>
-                      <a
-                        href={social.href}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="link-underline text-sm font-medium text-paper"
-                      >
-                        {social.label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </dl>
           </Reveal>
