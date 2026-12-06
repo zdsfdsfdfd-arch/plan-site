@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Check } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -17,7 +17,11 @@ interface BookingFormProps {
 
 const CUSTOM_ROUTE = 'Индивидуальный маршрут'
 
-function initialValues(destination: string): BookingValues {
+const DESTINATIONS = new Set([...tours.map((tour) => tour.title), CUSTOM_ROUTE])
+
+// в ?destination= может прийти что угодно, в селекте такого варианта не будет
+function initialValues(defaultDestination: string): BookingValues {
+  const destination = DESTINATIONS.has(defaultDestination) ? defaultDestination : ''
   return { name: '', phone: '', email: '', destination, date: '', travellers: '2', comment: '' }
 }
 
@@ -30,6 +34,9 @@ export function BookingForm({ defaultDestination = '', id = 'booking-form' }: Bo
   const [status, setStatus] = useState<Status>('idle')
   const [consent, setConsent] = useState(false)
   const [consentError, setConsentError] = useState(false)
+  const submitTimer = useRef(0)
+
+  useEffect(() => () => window.clearTimeout(submitTimer.current), [])
 
   const field = (key: keyof BookingValues) => ({
     name: key,
@@ -48,6 +55,7 @@ export function BookingForm({ defaultDestination = '', id = 'booking-form' }: Bo
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    if (status !== 'idle') return
     const nextErrors = validateBooking(values)
     setErrors(nextErrors)
     setTouched({ name: true, phone: true, email: true, destination: true, date: true, travellers: true, comment: true })
@@ -62,7 +70,7 @@ export function BookingForm({ defaultDestination = '', id = 'booking-form' }: Bo
 
     setStatus('submitting')
     // бэкенда пока нет, поэтому просто имитируем отправку
-    window.setTimeout(() => setStatus('success'), 900)
+    submitTimer.current = window.setTimeout(() => setStatus('success'), 900)
   }
 
   const resetForm = () => {

@@ -24,6 +24,7 @@ export function Rating({
 
   return (
     <div
+      role="img"
       className={`flex items-center gap-2 ${className}`}
       aria-label={`Рейтинг ${value.toFixed(1)} из 5`}
     >

@@ -58,9 +58,9 @@ export function TourCard({ tour, index = 0 }: TourCardProps) {
             </h3>
             <Rating value={tour.rating} count={tour.reviewsCount} className="mt-1 shrink-0" />
           </div>
-          <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ink-2">{tour.summary}</p>
+          <p className="mt-3 mb-6 line-clamp-2 text-sm leading-relaxed text-ink-2">{tour.summary}</p>
 
-          <div className="mt-auto flex items-end justify-between border-t border-line pt-5 mt-6">
+          <div className="mt-auto flex items-end justify-between border-t border-line pt-5">
             <p>
               <span className="text-xs text-muted">от </span>
               <span className="font-display text-xl font-semibold tracking-[-0.02em]">{formatPrice(tour.price)}</span>

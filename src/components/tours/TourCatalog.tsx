@@ -35,7 +35,8 @@ export function TourCatalog({ tours, heading, syncUrl = false, limit, id = 'tour
 
   const visible = limit ? results.slice(0, limit) : results
   const hiddenCount = results.length - visible.length
-  const catalogueHref = `/tours${activeCount > 0 ? `?${serializeFilters(filters, sort)}` : ''}`
+  const query = serializeFilters(filters, sort).toString()
+  const catalogueHref = query ? `/tours?${query}` : '/tours'
 
   return (
     <section id={id} className="section-y scroll-mt-20 border-t border-line">

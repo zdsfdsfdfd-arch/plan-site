@@ -31,7 +31,7 @@ function AccordionItem({ item, index, open, onToggle }: AccordionItemProps) {
           className="group flex w-full items-center gap-5 py-6 text-left transition-colors duration-300 hover:text-ocean md:py-7"
         >
           <span className="hidden font-display text-sm font-semibold text-muted sm:block">
-            0{index + 1}
+            {String(index + 1).padStart(2, '0')}
           </span>
           <span className="text-display-sm flex-1">{item.question}</span>
           <span
