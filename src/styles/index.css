@@ -14,7 +14,7 @@
   --color-paper-3: #e3ddd0;
   --color-ink: #121317;
   --color-ink-2: #2d3038;
-  --color-muted: #6b6f7a;
+  --color-muted: #5a5e69;
   --color-line: #ddd7cb;
   --color-line-dark: rgba(255, 255, 255, 0.16);
   --color-ocean: #0b3d91;
@@ -99,7 +99,7 @@
 
   input::placeholder,
   textarea::placeholder {
-    color: color-mix(in srgb, var(--color-muted) 80%, transparent);
+    color: var(--color-muted);
   }
 
   @media (prefers-reduced-motion: reduce) {
