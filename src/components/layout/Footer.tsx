@@ -1,5 +1,6 @@
 import { company } from '../../data/company'
 import { footerColumns } from '../../data/navigation'
+import { reopenCookieNotice } from '../../lib/cookieNotice'
 import { Logo } from './Logo'
 import { SmartLink } from './SmartLink'
 
@@ -54,6 +55,11 @@ export function Footer() {
               {company.legal.name} · ИНН {company.legal.inn} · ОГРН {company.legal.ogrn}
             </p>
             <p>Учебный проект: компания, туры, цены и отзывы вымышлены. Фото: Unsplash.</p>
+            <p>
+              <button type="button" onClick={reopenCookieNotice} className="link-underline text-paper/85 hover:text-paper">
+                Показать сообщение о cookie
+              </button>
+            </p>
           </div>
           <p className="font-display tracking-[0.12em] uppercase">Путешествие начинается с PLAN</p>
         </div>

@@ -1,8 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { COOKIE_NOTICE_EVENT } from '../../lib/cookieNotice'
 
 const STORAGE_KEY = 'plan-cookie-notice'
-
 function wasClosed(): boolean {
   try {
     return window.localStorage.getItem(STORAGE_KEY) === 'closed'
@@ -14,6 +14,12 @@ function wasClosed(): boolean {
 
 export function CookieNotice() {
   const [open, setOpen] = useState(() => !wasClosed())
+
+  useEffect(() => {
+    const reopen = () => setOpen(true)
+    window.addEventListener(COOKIE_NOTICE_EVENT, reopen)
+    return () => window.removeEventListener(COOKIE_NOTICE_EVENT, reopen)
+  }, [])
 
   if (!open) return null
 
