@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { motion } from 'motion/react'
 import { ArrowUpRight, X } from 'lucide-react'
 import { company } from '../../data/company'
@@ -16,9 +16,36 @@ interface MobileMenuProps {
 export function MobileMenu({ onClose }: MobileMenuProps) {
   useLockBodyScroll(true)
 
+  const dialogRef = useRef<HTMLDivElement>(null)
+  const closeRef = useRef<HTMLButtonElement>(null)
+
+  // фокус уходит в меню, а после закрытия возвращается на кнопку, которая его открыла
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null
+    closeRef.current?.focus()
+    return () => opener?.focus()
+  }, [])
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') {
+        onClose()
+        return
+      }
+      if (event.key !== 'Tab' || !dialogRef.current) return
+      // Tab ходит по кругу внутри меню и не уходит на страницу под ним
+      const items = dialogRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+      const first = items[0]
+      const last = items[items.length - 1]
+      if (!first || !last) return
+      const active = document.activeElement
+      if (event.shiftKey && (active === first || !dialogRef.current.contains(active))) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && (active === last || !dialogRef.current.contains(active))) {
+        event.preventDefault()
+        first.focus()
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -26,6 +53,7 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
 
   return (
     <motion.div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label="Меню"
@@ -38,6 +66,7 @@ export function MobileMenu({ onClose }: MobileMenuProps) {
       <div className="container-x flex h-20 items-center justify-between">
         <Logo tone="paper" onClick={onClose} />
         <button
+          ref={closeRef}
           type="button"
           onClick={onClose}
           aria-label="Закрыть меню"

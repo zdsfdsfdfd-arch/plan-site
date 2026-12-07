@@ -1,8 +1,11 @@
 import type { Review } from '../types'
 import { tours } from './tours'
 
-export const overallRating = 4.9
 export const overallReviewsCount = tours.reduce((sum, tour) => sum + tour.reviewsCount, 0)
+
+// средняя оценка считается по турам с учётом числа отзывов, а не задаётся вручную
+export const overallRating =
+  Math.round((tours.reduce((sum, tour) => sum + tour.rating * tour.reviewsCount, 0) / overallReviewsCount) * 10) / 10
 
 export const reviews: Review[] = [
   {

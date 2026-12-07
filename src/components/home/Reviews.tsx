@@ -59,6 +59,7 @@ export function Reviews() {
             <p className="mt-3 text-sm text-muted">
               Средняя оценка по {formatNumber(overallReviewsCount)} отзывам путешественников PLAN
             </p>
+            <p className="mt-2 text-sm text-muted">Проект учебный, отзывы и оценки демонстрационные.</p>
           </Reveal>
           <Reveal delay={0.2}>
             <h2 className="text-display-md mt-10">
