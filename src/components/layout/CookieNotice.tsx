@@ -33,7 +33,7 @@ export function CookieNotice() {
     >
       <p className="text-sm text-ink-2">
         Мы не используем рекламные и аналитические cookie. В браузере сохраняется только отметка о том, что вы
-        закрыли это сообщение. Шрифты и фото загружаются с Google Fonts и Unsplash.
+        закрыли это сообщение. Фотографии загружаются с Unsplash.
       </p>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
         <button

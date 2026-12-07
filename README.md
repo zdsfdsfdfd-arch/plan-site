@@ -56,7 +56,7 @@ src/
 ## Лицензии
 
 - Фотографии: Unsplash, по лицензии Unsplash (свободное использование, в том числе коммерческое).
-- Шрифты Manrope, Inter и Instrument Serif: SIL Open Font License, подключены через Google Fonts.
+- Шрифты Manrope, Inter и Instrument Serif: SIL Open Font License, лежат в сборке (пакеты Fontsource), с Google Fonts ничего не грузится.
 - Иконки Lucide: лицензия ISC.
 
 ## Что не сделано
