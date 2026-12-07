@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useFinePointer } from '../../hooks/useMediaQuery'
 import { useSmoothScroll } from '../../hooks/useSmoothScroll'
+import { CookieNotice } from './CookieNotice'
 import { Footer } from './Footer'
 import { LoadingScreen } from './LoadingScreen'
 import { Navbar } from './Navbar'
@@ -27,6 +28,7 @@ export function Layout({ children }: LayoutProps) {
       <Navbar />
       {children}
       <Footer />
+      <CookieNotice />
     </>
   )
 }

@@ -5,7 +5,7 @@ import { Reveal } from '../components/ui/Reveal'
 import { NotFoundPage } from './NotFoundPage'
 
 interface LegalPageProps {
-  slug: 'terms' | 'privacy'
+  slug: 'offer' | 'refund' | 'privacy' | 'cookies'
 }
 
 export function LegalPage({ slug }: LegalPageProps) {
