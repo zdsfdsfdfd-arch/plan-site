@@ -28,6 +28,8 @@ export function BookingForm({ defaultDestination = '', id = 'booking-form' }: Bo
   const [errors, setErrors] = useState<BookingErrors>({})
   const [touched, setTouched] = useState<Partial<Record<keyof BookingValues, boolean>>>({})
   const [status, setStatus] = useState<Status>('idle')
+  const [consent, setConsent] = useState(false)
+  const [consentError, setConsentError] = useState(false)
 
   const field = (key: keyof BookingValues) => ({
     name: key,
@@ -50,7 +52,9 @@ export function BookingForm({ defaultDestination = '', id = 'booking-form' }: Bo
     setErrors(nextErrors)
     setTouched({ name: true, phone: true, email: true, destination: true, date: true, travellers: true, comment: true })
 
-    const firstError = Object.keys(nextErrors)[0]
+    setConsentError(!consent)
+
+    const firstError = Object.keys(nextErrors)[0] ?? (consent ? undefined : 'consent')
     if (firstError) {
       event.currentTarget.querySelector<HTMLElement>(`[name="${firstError}"]`)?.focus()
       return
@@ -65,6 +69,8 @@ export function BookingForm({ defaultDestination = '', id = 'booking-form' }: Bo
     setValues(initialValues(defaultDestination))
     setErrors({})
     setTouched({})
+    setConsent(false)
+    setConsentError(false)
     setStatus('idle')
   }
 
@@ -123,7 +129,7 @@ export function BookingForm({ defaultDestination = '', id = 'booking-form' }: Bo
             <div className="grid gap-x-8 gap-y-7 sm:grid-cols-2">
               <InputField id={`${id}-name`} label="Имя" type="text" autoComplete="given-name" placeholder="Как к вам обращаться" {...field('name')} />
               <InputField id={`${id}-phone`} label="Телефон" type="tel" autoComplete="tel" inputMode="tel" placeholder="+7 900 000-00-00" {...field('phone')} />
-              <InputField id={`${id}-email`} label="Email" type="email" autoComplete="email" placeholder="you@example.com" {...field('email')} />
+              <InputField id={`${id}-email`} label="Email" type="email" autoComplete="email" placeholder="you@example.com" hint="Необязательно" {...field('email')} />
               <SelectField id={`${id}-destination`} label="Направление" {...field('destination')}>
                 <option value="">Выберите направление</option>
                 {regions.map((region) => (
@@ -159,17 +165,40 @@ export function BookingForm({ defaultDestination = '', id = 'booking-form' }: Bo
               />
             </div>
 
-            <div className="mt-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-8">
+              <label htmlFor={`${id}-consent`} className="flex cursor-pointer items-start gap-3 text-sm text-ink-2">
+                <input
+                  id={`${id}-consent`}
+                  name="consent"
+                  type="checkbox"
+                  checked={consent}
+                  onChange={(event) => {
+                    setConsent(event.target.checked)
+                    if (event.target.checked) setConsentError(false)
+                  }}
+                  aria-invalid={consentError ? 'true' : undefined}
+                  aria-describedby={consentError ? `${id}-consent-error` : undefined}
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-ocean"
+                />
+                <span>
+                  Согласен на обработку персональных данных по{' '}
+                  <Link to="/privacy" className="link-underline text-ink">
+                    политике обработки данных
+                  </Link>
+                  . Данные нужны только для ответа на заявку.
+                </span>
+              </label>
+              {consentError && (
+                <p id={`${id}-consent-error`} role="alert" className="mt-2 text-sm text-[#b03325]">
+                  Без согласия мы не можем принять заявку.
+                </p>
+              )}
+            </div>
+
+            <div className="mt-8">
               <Button type="submit" variant="ocean" size="lg" arrow="right" disabled={status === 'submitting'}>
                 {status === 'submitting' ? 'Отправляем…' : 'Отправить заявку'}
               </Button>
-              <p className="max-w-xs text-xs text-muted">
-                Нажимая кнопку, вы соглашаетесь с{' '}
-                <Link to="/privacy" className="link-underline text-ink">
-                  политикой конфиденциальности
-                </Link>
-                .
-              </p>
             </div>
           </motion.form>
         )}
