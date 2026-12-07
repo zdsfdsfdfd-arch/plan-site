@@ -1,5 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
-import { company, socials } from '../../data/company'
+import { company } from '../../data/company'
 import { footerColumns } from '../../data/navigation'
 import { Logo } from './Logo'
 import { SmartLink } from './SmartLink'
@@ -27,7 +26,7 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-7 md:grid-cols-4">
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 md:col-span-7">
             {footerColumns.map((column) => (
               <div key={column.title}>
                 <h3 className="eyebrow text-paper/50">{column.title}</h3>
@@ -45,27 +44,6 @@ export function Footer() {
                 </ul>
               </div>
             ))}
-            <div>
-              <h3 className="eyebrow text-paper/50">Социальные сети</h3>
-              <ul className="mt-5 space-y-3">
-                {socials.map((social) => (
-                  <li key={social.label}>
-                    <a
-                      href={social.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group inline-flex items-center gap-1 text-sm text-paper/85 transition-colors hover:text-paper"
-                    >
-                      <span className="link-underline">{social.label}</span>
-                      <ArrowUpRight
-                        className="h-3.5 w-3.5 opacity-0 transition-all duration-300 group-hover:opacity-100"
-                        strokeWidth={2}
-                      />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
         </div>
 
