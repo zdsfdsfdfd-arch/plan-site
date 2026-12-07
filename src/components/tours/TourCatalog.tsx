@@ -14,6 +14,7 @@ import { TourGrid } from './TourGrid'
 interface TourCatalogProps {
   tours: Tour[]
   heading: {
+    as?: 'h1' | 'h2'
     index: string
     eyebrow: string
     title: ReactNode
@@ -40,6 +41,7 @@ export function TourCatalog({ tours, heading, syncUrl = false, limit, id = 'tour
     <section id={id} className="section-y scroll-mt-20 border-t border-line">
       <div className="container-x">
         <SectionHeading
+          as={heading.as}
           index={heading.index}
           eyebrow={heading.eyebrow}
           title={heading.title}

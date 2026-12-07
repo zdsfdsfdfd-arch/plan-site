@@ -276,7 +276,7 @@ export function TourDetails({ tour }: TourDetailsProps) {
                 <Button variant="ocean" size="lg" arrow="right" className="mt-7 h-auto min-h-14 w-full whitespace-normal py-3 text-center" onClick={() => scrollToId('booking', { offset: -140 })}>
                   Забронировать путешествие
                 </Button>
-                <p className="mt-4 text-center text-xs text-muted">Без предоплаты до подтверждения программы</p>
+                <p className="mt-4 text-center text-xs text-muted">Без предоплаты до подтверждения программы. Итоговая цена фиксируется в договоре, что в неё не входит — в списке «Не включено».</p>
               </div>
             </Reveal>
           </div>

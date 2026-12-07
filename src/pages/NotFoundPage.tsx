@@ -10,7 +10,7 @@ export function NotFoundPage() {
           Кажется, вы <span className="serif-accent text-ocean">сошли с маршрута.</span>
         </h1>
         <p className="lead mt-6 max-w-lg">
-          Такой страницы нет. Но есть 120 стран, из которых можно выбрать следующую точку.
+          Такой страницы нет. Зато есть каталог туров, там можно выбрать следующую точку.
         </p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <Button to="/" variant="primary" size="lg">

@@ -1,7 +1,8 @@
 import type { Review } from '../types'
+import { tours } from './tours'
 
 export const overallRating = 4.9
-export const overallReviewsCount = 2140
+export const overallReviewsCount = tours.reduce((sum, tour) => sum + tour.reviewsCount, 0)
 
 export const reviews: Review[] = [
   {

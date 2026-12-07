@@ -8,6 +8,7 @@ interface SectionHeadingProps {
   subtitle?: string
   aside?: ReactNode
   tone?: 'light' | 'dark'
+  as?: 'h1' | 'h2'
   className?: string
 }
 
@@ -18,6 +19,7 @@ export function SectionHeading({
   subtitle,
   aside,
   tone = 'light',
+  as: Title = 'h2',
   className = '',
 }: SectionHeadingProps) {
   const dark = tone === 'dark'
@@ -32,7 +34,7 @@ export function SectionHeading({
           </p>
         </Reveal>
         <Reveal delay={0.08}>
-          <h2 className={`text-display-lg mt-5 ${dark ? 'text-paper' : 'text-ink'}`}>{title}</h2>
+          <Title className={`text-display-lg mt-5 ${dark ? 'text-paper' : 'text-ink'}`}>{title}</Title>
         </Reveal>
         {subtitle && (
           <Reveal delay={0.16}>
